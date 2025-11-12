@@ -1,0 +1,89 @@
+# Configuration file for Time Series Transformer Analysis
+
+# Data generation settings
+data:
+  length: 1000
+  frequency: 0.1
+  amplitude: 1.0
+  noise_level: 0.1
+  trend_slope: 0.001
+  seasonal_period: 50
+  seasonal_amplitude: 0.5
+  anomaly_probability: 0.02
+  anomaly_magnitude: 3.0
+  random_seed: 42
+
+# Model configuration
+model:
+  input_dim: 1
+  d_model: 64
+  nhead: 4
+  num_layers: 2
+  dim_feedforward: 256
+  dropout: 0.1
+  max_seq_len: 1000
+  output_dim: 1
+  use_positional_encoding: true
+  model_type: "transformer"  # transformer, multistep, probabilistic
+
+# Training configuration
+training:
+  sequence_length: 50
+  forecast_horizon: 1
+  batch_size: 32
+  epochs: 100
+  learning_rate: 0.001
+  weight_decay: 1e-5
+  scheduler: null  # cosine, step, plateau
+  patience: 10
+  min_delta: 1e-6
+  normalize: true
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  device: "auto"  # auto, cpu, cuda
+
+# Visualization settings
+visualization:
+  figsize: [12, 8]
+  dpi: 300
+  style: "seaborn-v0_8"
+  colors:
+    - "#1f77b4"
+    - "#ff7f0e"
+    - "#2ca02c"
+    - "#d62728"
+    - "#9467bd"
+    - "#8c564b"
+    - "#e377c2"
+    - "#7f7f7f"
+    - "#bcbd22"
+    - "#17becf"
+
+# Logging configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/transformer_analysis.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+
+# Paths
+paths:
+  data_dir: "data"
+  models_dir: "models"
+  logs_dir: "logs"
+  results_dir: "results"
+  plots_dir: "plots"
+
+# Streamlit app configuration
+app:
+  page_title: "Time Series Transformer Analysis"
+  page_icon: "📈"
+  layout: "wide"
+  initial_sidebar_state: "expanded"
+  theme:
+    primary_color: "#1f77b4"
+    background_color: "#ffffff"
+    secondary_background_color: "#f0f2f6"
+    text_color: "#262730"
